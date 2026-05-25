@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Little Hearts Modern School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Satisfy&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf8f0;
+      --warm-white: #fffcf7;
+      --forest: #2d5a3d;
+      --forest-light: #3d7a55;
+      --gold: #c8922a;
+      --gold-light: #e8b84b;
+      --rust: #c0532a;
+      --sky: #5b9ec9;
+      --soft-green: #e8f4ec;
+      --text-dark: #1a2820;
+      --text-mid: #4a5e52;
+      --text-soft: #7a8e82;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ───────────── HERO ───────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--forest);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 60px 24px 80px;
+    }
+
+    /* Decorative circles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      border: 80px solid rgba(255,255,255,0.04);
+      top: -200px; right: -200px;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 60px solid rgba(200,146,42,0.12);
+      bottom: -180px; left: -150px;
+    }
+
+    .hero-leaf {
+      position: absolute;
+      font-size: 200px;
+      opacity: 0.04;
+      line-height: 1;
+      user-select: none;
+    }
+    .hero-leaf.l1 { top: 30px; left: -20px; transform: rotate(-20deg); }
+    .hero-leaf.l2 { bottom: 60px; right: -30px; transform: rotate(30deg); }
+
+    .hero-badge {
+      background: rgba(200,146,42,0.18);
+      border: 1px solid rgba(200,146,42,0.4);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 22px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero-logo-wrap {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 3px solid rgba(200,146,42,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 54px;
+      margin-bottom: 30px;
+      animation: fadeDown 0.9s ease 0.1s both;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      line-height: 1.15;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-tagline {
+      font-family: 'Satisfy', cursive;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.65);
+      margin-top: 14px;
+      text-align: center;
+      animation: fadeDown 1s ease 0.35s both;
+    }
+
+    .hero-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      margin: 28px auto;
+      animation: fadeDown 1s ease 0.5s both;
+    }
+
+    .hero-address {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      text-align: center;
+      letter-spacing: 0.5px;
+      animation: fadeDown 1s ease 0.6s both;
+    }
+
+    .hero-cta {
+      margin-top: 42px;
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 1s ease 0.75s both;
+    }
+
+    .btn {
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { opacity: 0.4; }
+
+    /* ───────────── ABOUT ───────────── */
+    .section {
+      padding: 90px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--forest);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    .about-text p {
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-size: 1.05rem;
+      margin-top: 20px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .stat-card {
+      background: var(--soft-green);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      border: 1px solid rgba(45,90,61,0.1);
+    }
+
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--forest);
+    }
+
+    .stat-card .lbl {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--forest);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: rgba(200,146,42,0.12);
+      top: -80px; right: -80px;
+    }
+
+    .about-card-icon {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .about-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      font-style: italic;
+    }
+
+    .about-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .about-card-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-top: 24px;
+    }
+
+    /* ───────────── FACILITIES ───────────── */
+    .facilities-bg {
+      background: var(--text-dark);
+    }
+
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .facility-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+      cursor: default;
+    }
+
+    .facility-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.09);
+    }
+
+    .facility-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+
+    .fi-lib  { background: rgba(91,158,201,0.2); }
+    .fi-sci  { background: rgba(200,146,42,0.2); }
+    .fi-play { background: rgba(45,90,61,0.4); }
+
+    .facility-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .facility-card p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .facilities-bg .section-label { color: var(--gold-light); }
+    .facilities-bg .section-title { color: #fff; }
+    .facilities-bg .section-title em { color: var(--gold-light); }
+
+    /* ───────────── CONTACT ───────────── */
+    .contact-bg {
+      background: var(--warm-white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 50px;
+      align-items: start;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+
+    .contact-card:hover { transform: translateY(-4px); }
+
+    .contact-icon {
+      width: 52px; height: 52px; min-width: 52px;
+      border-radius: 14px;
+      background: var(--soft-green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+
+    .contact-card h4 {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .contact-card p, .contact-card a {
+      color: var(--text-dark);
+      font-size: 0.97rem;
+      font-weight: 500;
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    .contact-card a:hover { color: var(--forest); }
+
+    .contact-map {
+      background: var(--forest);
+      border-radius: 22px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .contact-map::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,255,255,0.02) 20px,
+        rgba(255,255,255,0.02) 40px
+      );
+    }
+
+    .map-inner { position: relative; }
+
+    .map-inner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .map-inner p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .map-pin {
+      font-size: 64px;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    /* ───────────── FOOTER ───────────── */
+    footer {
+      background: var(--text-dark);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+    }
+
+    footer .footer-accent {
+      color: var(--gold-light);
+    }
+
+    /* ───────────── NAV ───────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 36px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(26,40,32,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #fff;
+      font-size: 1.15rem;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .nav-brand span { font-size: 20px; }
+
+    .nav-links {
+      display: flex; gap: 30px; list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ───────────── ANIMATIONS ───────────── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ───────────── RESPONSIVE ───────────── */
+    @media (max-width: 768px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .facilities-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand"><span>🌱</span> Little Hearts</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-leaf l1">🌿</span>
+    <span class="hero-leaf l2">🌿</span>
+
+    <div class="hero-badge">Est. Perla, Kasaragod · Kerala</div>
+
+    <div class="hero-logo-wrap">💚</div>
+
+    <h1>
+      Little Hearts
+      <span>Modern School</span>
+    </h1>
+
+    <p class="hero-tagline">Nurturing Minds, Growing Hearts</p>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-address">Perla, Kasaragod, Kerala — 671552</p>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="#facilities" class="btn btn-outline">Our Facilities</a>
+    </div>
+
+    <div class="scroll-hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      scroll
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="section-label reveal">Who We Are</p>
+      <h2 class="section-title reveal">Where Every Child<br><em>Blossoms & Thrives</em></h2>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Little Hearts Modern School is a place where curiosity is celebrated and every child is inspired to reach their full potential. Nestled in the serene surroundings of Perla, Kasaragod, we provide a holistic education that blends academic excellence with character building.
+          </p>
+          <p>
+            Our dedicated faculty creates a warm, inclusive environment where students feel safe, valued, and motivated to explore, create, and learn every single day.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="num">100%</div>
+              <div class="lbl">Dedicated Faculty</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">3+</div>
+              <div class="lbl">Modern Facilities</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">💯</div>
+              <div class="lbl">Safe Environment</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">🌱</div>
+              <div class="lbl">Holistic Growth</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <span class="about-card-icon">🎓</span>
+            <h3>Our Mission</h3>
+            <p>
+              To kindle a lifelong love of learning in every student through modern teaching practices, a supportive community, and world-class infrastructure — right here in Kerala.
+            </p>
+            <span class="about-card-badge">Modern · Inclusive · Inspiring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section class="section facilities-bg" id="facilities">
+    <div class="container">
+      <p class="section-label reveal">What We Offer</p>
+      <h2 class="section-title reveal">World-Class <em>Facilities</em><br>for Growing Minds</h2>
+
+      <div class="facilities-grid">
+
+        <div class="facility-card reveal">
+          <div class="facility-icon fi-lib">📚</div>
+          <h3>Library</h3>
+          <p>A rich collection of books, periodicals, and learning resources curated to ignite the imagination and deepen knowledge across all subjects and age groups.</p>
+        </div>
+
+        <div class="facility-card reveal">
+          <div class="facility-icon fi-sci">🔬</div>
+          <h3>Science & Computer Labs</h3>
+          <p>Fully equipped laboratories where students explore scientific principles through hands-on experiments and gain essential digital literacy with modern computers.</p>
+        </div>
+
+        <div class="facility-card reveal">
+          <div class="facility-icon fi-play">⚽</div>
+          <h3>Playground</h3>
+          <p>A spacious, safe outdoor playground designed to promote physical fitness, teamwork, and the pure joy of play — an essential part of childhood development.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-bg" id="contact">
+    <div class="container">
+      <p class="section-label reveal">Reach Us</p>
+      <h2 class="section-title reveal">We'd Love to <em>Hear From You</em></h2>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:littleheartsmsperla@gmail.com">littleheartsmsperla@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:04998226555">04998226555</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>Perla, Kasaragod<br>Kerala — 671552</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-map">
+            <div class="map-inner">
+              <span class="map-pin">📍</span>
+              <h3>Find Us in Perla</h3>
+              <p>Perla, Kasaragod<br>Kerala, India — 671552</p>
+              <a href="https://maps.google.com/?q=Perla,Kasaragod,Kerala,671552" target="_blank" class="btn btn-primary" style="font-size:0.85rem; padding:12px 28px;">
+                Open in Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Little Hearts Modern School</div>
+    <p>Perla, Kasaragod, Kerala — 671552</p>
+    <p style="margin-top:12px;">© 2025 Little Hearts Modern School · <span class="footer-accent">Made with ❤️ in Kerala</span></p>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
